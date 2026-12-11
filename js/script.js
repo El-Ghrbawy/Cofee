@@ -108,12 +108,12 @@ function renderMenu() {
     html += '  <div class="menu-card-image">';
     html += '    <img src="' + drink.image + '" alt="' + drink.name + '" loading="lazy">';
     html += '    <span>' + drink.tag + '</span>';
-    html += '    <button class="heart-btn" data-fav="' + drink.id + '" aria-label="Favourite ' + drink.name + '">♡</button>';
+    html += '    <button class="heart-btn" data-fav="' + drink.id + '" aria-label="Favourite ' + drink.name + '"><i class="fa-regular fa-heart"></i></button>';
     html += '  </div>';
     html += '  <div class="menu-card-body">';
     html += '    <div class="card-title-row"><h3>' + drink.name + '</h3><strong>' + money(drink.price) + '</strong></div>';
     html += '    <p>' + drink.desc + '</p>';
-    html += '    <button class="card-add" data-add="' + drink.id + '">Add to order <span>+</span></button>';
+    html += '    <button class="card-add" data-add="' + drink.id + '">Add to order <span><i class="fa-solid fa-plus fa-sm"></i></span></button>';
     html += '  </div>';
     html += '</article>';
   }
@@ -225,7 +225,7 @@ function renderReceipt(items) {
 
   // nothing selected
   if (items.length == 0) {
-    receiptBody.innerHTML = '<div class="receipt-empty"><span>＋</span><p>Your selected drinks will appear here.</p><small>Choose something delicious to get started.</small></div>';
+    receiptBody.innerHTML = '<div class="receipt-empty"><span><a href="#menu"><i class="fa-solid fa-plus"></i></a></span><p>Your selected drinks will appear here.</p><small>Choose something delicious to get started.</small></div>';
     return;
   }
 
@@ -310,10 +310,10 @@ function bindMenuButtons() {
       this.classList.toggle("liked");
 
       if (this.classList.contains("liked")) {
-        this.textContent = "♥";
+        this.innerHTML = `<i class="fa-solid fa-heart"></i>`;
         toast("Saved to favourites", "Your preference is remembered for this visit.");
       } else {
-        this.textContent = "♡";
+        this.innerHTML = `<i class="fa-regular fa-heart"></i>`;
         toast("Removed", "Your preference is remembered for this visit.");
       }
     });
@@ -334,9 +334,6 @@ for (let i = 0; i < filterButtons.length; i++) {
 
 document.getElementById("menuSearch").addEventListener("input", renderMenu);
 
-document.querySelector("[data-quick-add]").addEventListener("click", function () {
-  selectDrink("latte");
-});
 
 // when the user submits the order
 form.addEventListener("submit", function (e) {
@@ -373,7 +370,12 @@ form.addEventListener("submit", function (e) {
   const orderNo = "CC-" + Math.floor(1000 + Math.random() * 9000);
 
   const rating = parseInt(ratingInput.value, 10);
-  const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
+
+  const safe = Math.max(0, Math.min(5, Math.round(rating)));
+
+  const stars =
+    '<i class="fa-solid fa-star"></i>'.repeat(safe) +
+    '<i class="fa-regular fa-star"></i>'.repeat(5 - safe);
 
   let html = "";
   html += '<div class="success-receipt">';
@@ -422,9 +424,9 @@ function applyTheme(dark) {
   document.body.classList.toggle("dark-mode", dark);
 
   if (dark) {
-    document.getElementById("themeToggle").textContent = "☀ Light";
+    document.getElementById("themeToggle").innerHTML = `<i class="fa-solid fa-sun" style="color: rgb(255, 212, 59); margin-right: 3px;"></i>  Light`;
   } else {
-    document.getElementById("themeToggle").textContent = "☾ Dark";
+    document.getElementById("themeToggle").innerHTML = `<i class="fa-solid fa-moon" style="color: black; margin-right: 3px;"></i> Dark`;
   }
 
   try {
@@ -487,3 +489,4 @@ try {
 } catch (e) {
   applyTheme(false);
 }
+

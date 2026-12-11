@@ -5,32 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coffee Corner | Specialty Coffee & Pickup</title>
+  <link rel="icon" type="img/png" href="./imgs/icon.png">
   <meta name="description" content="Coffee Corner — specialty coffee, handcrafted drinks and quick pickup ordering.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
-  <!-- <div class="announce">
-    <span>☕ Freshly roasted every week</span>
-    <span class="announce-dot">•</span>
-    <span>Free pickup on orders over $20</span>
-    <span class="announce-dot">•</span>
-    <span>Open today 7:00 AM – 6:00 PM</span>
-  </div> -->
 
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main navigation">
       <a href="#our-coffee" class="brand">
 
-        <!-- <span class="brand-mark">CC</span> Coffee Corner -->
-
         <div class="nav-logo">
-          <div><img src="Gemini_Generated_Image_af6a5laf6a5laf6a.jpeg" style="width: 35px; border-radius: 50%;" alt="">
+          <div><img src="imgs/icon.png" class="logo-img" alt="logo">
           </div>
           <p>
             Coffee Corner
@@ -40,7 +33,8 @@
 
       </a>
 
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false"><i
+          class="fa-solid fa-bars"></i></button>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#our-coffee">Home</a></li>
@@ -52,7 +46,8 @@
       </ul>
 
       <div class="controls">
-        <button class="theme-btn" id="themeToggle" aria-label="Switch to dark mode">☾ Dark</button>
+        <button class="theme-btn" id="themeToggle" aria-label="Switch to dark mode"><i class="fa-solid fa-moon"
+            style="color: black; margin-right: 3px;"></i> Dark</button>
         <a href="#order" class="order-badge" id="orderBadge" aria-live="polite">$0.00 · 0</a>
       </div>
     </nav>
@@ -69,8 +64,9 @@
           <p class="hero-copy">Beautiful coffee, warm atmosphere and a simple online pickup experience. We roast in
             small batches and serve every cup with intention.</p>
           <div class="hero-actions">
-            <a href="#menu" class="btn">Explore the menu <span>→</span></a>
-            <a href="#story" class="text-link">Why Coffee Corner? <span>↗</span></a>
+            <a href="#menu" class="btn">Explore the menu <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#story" class="text-link">Why Coffee Corner? <i class="fa-solid fa-arrow-right"
+                style="transform: rotate(-45deg);"></i></a>
           </div>
           <div class="hero-mini-stats">
             <div><strong>12kg</strong><span>small roast batches</span></div>
@@ -84,12 +80,20 @@
             <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&q=85"
               alt="Freshly brewed coffee beside roasted coffee beans">
             <div class="floating-card floating-rating">
-              <span class="rating-stars">★★★★★</span>
               <strong>4.9 / 5</strong>
               <small>from our guests</small>
+              <span class="rating-stars">
+                <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+                <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+                <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+                <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+                <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+
+              </span>
+
             </div>
             <div class="floating-card floating-beans">
-              <span>✦</span>
+              <span><i class="fa-solid fa-diamond"></i></span>
               <div><strong>Roasted weekly</strong><small>Peak freshness guaranteed</small></div>
             </div>
           </div>
@@ -112,7 +116,7 @@
 
         <div class="menu-tools reveal">
           <div class="search-wrap">
-            <span>⌕</span>
+            <i class="fa-solid fa-magnifying-glass"></i>
             <input id="menuSearch" type="search" placeholder="Search drinks..." aria-label="Search drinks">
           </div>
           <div class="filters" id="menuFilters" role="group" aria-label="Menu categories">
@@ -128,14 +132,6 @@
       </div>
     </section>
 
-    <section class="promo-strip">
-      <div class="container promo-inner">
-        <div class="promo-icon">☕</div>
-        <div><span class="promo-label">Coffee Corner pick</span><strong>Try the Caramel Sea-Salt
-            Latte</strong><small>Double espresso · caramel · steamed milk · sea salt</small></div>
-        <button class="btn btn-light" data-quick-add="latte">Add to order · $5.25</button>
-      </div>
-    </section>
 
     <section class="section story-section" id="story">
       <div class="container story-grid">
@@ -177,17 +173,18 @@
           </div>
         </div>
         <div class="feature-grid">
-          <article class="feature-card reveal"><span class="feature-icon">◒</span>
+          <article class="feature-card reveal"><span class="feature-icon"><i
+                class="fa-solid fa-circle-half-stroke"></i></span>
             <h3>Matcha latte</h3>
             <p>Ceremonial-grade Japanese matcha whisked fresh with your choice of milk.</p><span
               class="feature-price">$5.00</span>
           </article>
-          <article class="feature-card reveal"><span class="feature-icon">✦</span>
+          <article class="feature-card reveal"><span class="feature-icon"><i class="fa-solid fa-diamond"></i></span>
             <h3>Dark hot chocolate</h3>
             <p>70% dark chocolate, steamed milk and a tiny pinch of sea salt.</p><span
               class="feature-price">$4.50</span>
           </article>
-          <article class="feature-card reveal"><span class="feature-icon">☼</span>
+          <article class="feature-card reveal"><span class="feature-icon"><i class="fa-regular fa-sun"></i></span>
             <h3>Spiced chai</h3>
             <p>Black tea, cardamom, cinnamon, ginger and clove — warm and aromatic.</p><span
               class="feature-price">$4.75</span>
@@ -203,18 +200,34 @@
             <p class="kicker">Guest book</p>
             <h2>Loved by our <em>community.</em></h2>
           </div>
-          <div class="big-rating"><strong>4.9</strong><span>★★★★★</span><small>Average guest rating</small></div>
+          <div class="big-rating"><strong>4.9</strong><span> <i class="fa-solid fa-star"
+                style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i></span><small>Average guest
+              rating</small></div>
         </div>
         <div class="review-grid">
           <article class="review-card reveal">
-            <div class="stars">★★★★★</div>
+            <div class="stars"> <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+            </div>
             <p>“The latte is ridiculously smooth. The online pickup made my morning commute so much easier.”</p>
             <div class="review-person"><span>SC</span>
               <div><strong>Sam Carter</strong><small>Regular guest</small></div>
             </div>
           </article>
           <article class="review-card featured-review reveal">
-            <div class="stars">★★★★★</div>
+            <div class="stars"> <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+            </div>
             <p>“Beautiful place, great coffee and the staff actually remember what I order. That little detail matters.”
             </p>
             <div class="review-person"><span>AM</span>
@@ -222,7 +235,12 @@
             </div>
           </article>
           <article class="review-card reveal">
-            <div class="stars">★★★★★</div>
+            <div class="stars"> <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+              <i class="fa-solid fa-star" style="color: rgb(255, 212, 59);"></i>
+            </div>
             <p>“The espresso has a proper crema and the seasonal drinks are always worth trying. Five stars.”</p>
             <div class="review-person">
               <span>JD</span>
@@ -302,10 +320,10 @@
             <div class="receipt-top">
               <div><span class="receipt-label">Your order</span>
                 <h3>Order summary</h3>
-              </div><span class="receipt-icon">☕</span>
+              </div><span class="receipt-icon"></span>
             </div>
             <div id="receiptBody">
-              <div class="receipt-empty"><span>＋</span>
+              <div class="receipt-empty"><span><a href="#menu">TEST</a></span>
                 <p>Your selected drinks will appear here.</p><small>Choose something delicious to get started.</small>
               </div>
             </div>
@@ -321,13 +339,13 @@
           <h2>Your new favourite <em>corner.</em></h2>
           <p>Drop in for a quiet coffee, meet a friend or grab your order on the way to work.</p>
           <div class="visit-details">
-            <div><span>⌖</span>
+            <div><span><i class="fa-solid fa-location-dot"></i></span>
               <div><strong>14 Marlowe Street</strong><small>Shoreditch, London E2 7QA</small></div>
             </div>
-            <div><span>◷</span>
+            <div><span><i class="fa-solid fa-clock"></i></span>
               <div><strong>Open today</strong><small>Mon–Fri 7:00–18:00 · Sat 8:00–17:00 · Sun 9:00–16:00</small></div>
             </div>
-            <div><span>✉</span>
+            <div><span><i class="fa-solid fa-envelope"></i></span>
               <div><strong>hello@coffeecorner.example</strong><small>We usually reply within one business day.</small>
               </div>
             </div>
@@ -346,8 +364,13 @@
     <div class="container footer-grid">
       <div><a href="#top" class="footer-brand">Coffee Corner</a>
         <p>Small-batch coffee, roasted weekly and served with care.</p>
-        <div class="socials"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">f</a><a href="#"
-            aria-label="TikTok">tk</a></div>
+        <div class="socials">
+          <a href="https://facebook.com" target="_blank" aria-label="Instagram"><i
+              class="fa-brands fa-facebook"></i></a>
+          <a href="https://instagram.com" target="_blank" aria-label="Facebook"><i
+              class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com" target="_blank" aria-label="TikTok"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
       </div>
       <div>
         <h4>Explore</h4>
@@ -375,14 +398,16 @@
         </ul>
       </div>
     </div>
-    <div class="container footer-bottom"><small>© 2026 Coffee Corner · University web project</small><a href="#top">Back
-        to top ↑</a></div>
+    <div class="container footer-bottom">
+      <div><small>© 2026 Coffee Corner · University web project</small></div>
+      <div><a href="#top">Back
+          to top <i class="fa-solid fa-arrow-up fa-sm"></i></a></div>
+    </div>
   </footer>
-
   <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span>
     <div><strong id="toastTitle">Added to order</strong><small id="toastText">Your drink was added.</small></div>
   </div>
-  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <button class="back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
   <script src="./js/script.js"></script>
 </body>
